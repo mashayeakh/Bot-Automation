@@ -13,6 +13,12 @@ app.get("/", (req, res) => {
     res.send("Bot Automation Backend Running");
 });
 
+//testing with chainging route
+app.get("/test", (req, res) => {
+    console.log("TEST ROUTE HIT");
+    res.send("TEST ROUTE RESPONSE");
+})
+
 // connect db and start server
 // const startServer = async () => {
 //     try {
