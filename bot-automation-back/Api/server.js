@@ -20,19 +20,16 @@ app.get("/test", (req, res) => {
 })
 
 // connect db and start server
-// const startServer = async () => {
-//     try {
-//         await mongoose.connect(process.env.MONGO_URI, {
-//             useNewUrlParser: true,
-//             useUnifiedTopology: true,
-//         });
-//         console.log("MongoDB Connected");
-//         app.listen(5000, () => console.log("Server running on port 5000"));
-//     } catch (err) {
-//         console.error("Error:", err);
-//     }
-// };
+const startServer = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("MongoDB Connected");
+        app.listen(5000, () => console.log("Server running on port 5000"));
+    } catch (err) {
+        console.error("Error:", err);
+    }
+};
 
-// startServer();
+startServer();
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+// app.listen(5000, () => console.log("Server running on port 5000"));
